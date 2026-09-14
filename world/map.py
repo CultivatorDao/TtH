@@ -55,7 +55,7 @@ class Map:
                self.engine.LOAD_DISTANCE * self.world.chunk_height + y % self.world.chunk_height
 
     def create_world_map(self):
-        start_position = self.world.map_generator.get_location(0.1, 1)
+        start_position = self.world.map_generator.get_location(0.3, 1)
         world_map = self.world.map_generator.generate_initial_map(
             start_x=start_position[0],
             start_y=start_position[1],
@@ -112,6 +112,8 @@ class Map:
         console.print(0, self.engine.VIEWPORT_HEIGHT + 2, f"x_chunk: {self.character.global_position.x // self.world.chunk_width}")
         console.print(15, self.engine.VIEWPORT_HEIGHT + 2, f"y_chunk: {self.character.global_position.y // self.world.chunk_height}")
         console.print(80, self.engine.VIEWPORT_HEIGHT + 1, f"Biome: {self.world_map[self.character_position.x][self.character_position.y].biome.name}")
+        console.print(100, self.engine.VIEWPORT_HEIGHT + 1, f"Temp: {self.world_map[self.character_position.x, self.character_position.y].biome.temperature}")
+        console.print(100, self.engine.VIEWPORT_HEIGHT + 2, f"Moist:{self.world_map[self.character_position.x, self.character_position.y].biome.moisture}")
 
     def update_chunks_cords(self):
         self.vertical_chunks.clear()
