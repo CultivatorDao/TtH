@@ -35,7 +35,7 @@ class BiomeDistributor:
             ("Mountains", 10, 50, 1, (160, 160, 160)),
         )
 
-        self.icy_shore_threshold = -0.35
+        self.icy_shore_threshold = 0.35
         self.ocean_level = 0.05
         self.sea_level = 0.15
         self.beach_threshold = 0.2
@@ -56,9 +56,9 @@ class BiomeDistributor:
     def calculate_temperature(temperature_noise, altitude, latitude):
         raw_temp = (temperature_noise + 1.0) / 2.0
         temperature = (latitude * 0.7) + (raw_temp * 0.3)
-        # temperature -= altitude * 0.3
+        temperature -= altitude * 0.3
 
-        return temperature
+        return temperature * 2 - 1
 
     def calculate_moisture(self, moisture_noise, altitude, temperature):
         land_range = self.mountain_threshold - self.beach_threshold

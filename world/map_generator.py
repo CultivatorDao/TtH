@@ -75,6 +75,7 @@ class MapGenerator:
         for y in range(chunk_y * self.chunk_height, (chunk_y + 1) * self.chunk_height):
 
             latitude_baseline = math.cos(math.pi + step * y)
+            latitude_baseline = (latitude_baseline + 1) / 2
             # latitude_baseline = (latitude_baseline * 2) - 1
 
             for x in range(chunk_x * self.chunk_width, (chunk_x + 1) * self.chunk_width):
