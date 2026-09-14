@@ -33,6 +33,8 @@ class BiomeDistributor:
             ("Icy Shore", -10, 90, 1, (115, 210, 250)),
             ("Beach", 20, 90, 1, (238, 234, 121)),
             ("Mountains", 10, 50, 1, (160, 160, 160)),
+            ("Icy Peaks", -10, 10, 1, (204, 229, 255)),
+            ("River", 10, 98, 1, (51, 51, 255))
         )
 
         self.icy_shore_threshold = 0.35
@@ -40,6 +42,7 @@ class BiomeDistributor:
         self.sea_level = 0.15
         self.beach_threshold = 0.2
         self.mountain_threshold = 0.45
+        self.icy_peak_threshold = 0.7
 
         self.temperature_weight = 1
         self.moisture_weight = 0.4
@@ -49,25 +52,36 @@ class BiomeDistributor:
         return new_min + ((noise_value - old_min) * (new_max - new_min)) / (old_max - old_min)
 
     @staticmethod
+    def normalize(value):
+        return (value + 1.0) / 2.0
+
+    @staticmethod
+    def denormalize(value):
+        return value * 2.0 + 1.0
+
+    @staticmethod
+    def cap_value(minimum, maximum, value):
+        return float(max(minimum, min(maximum, value)))
+
+    @staticmethod
     def calculate_latitude(step, y):
         return math.cos(math.pi + step * y)
 
-    @staticmethod
-    def calculate_temperature(temperature_noise, altitude, latitude):
-        raw_temp = (temperature_noise + 1.0) / 2.0
+    def calculate_temperature(self, temperature_noise, altitude, latitude):
+        raw_temp = self.normalize(temperature_noise)
         temperature = (latitude * 0.7) + (raw_temp * 0.3)
         temperature -= altitude * 0.3
 
-        return temperature * 2 - 1
+        return self.denormalize(temperature)
 
     def calculate_moisture(self, moisture_noise, altitude, temperature):
         land_range = self.mountain_threshold - self.beach_threshold
         coastal_influence = 1.0 - ((altitude - self.beach_threshold) / land_range)
 
-        moisture = (moisture_noise + 1.0) / 2.0
+        moisture = self.normalize(moisture_noise)
 
         moisture = (coastal_influence * 0.7) + (moisture * 0.3)
-        moisture = max(-1.0, min(1.0, moisture))
+        moisture = self.cap_value(-1, 1, moisture)
 
         # temp_factor = (temperature + 1) / 2
         # moisture_capacity = min(0.35, temp_factor ** 1.5)
@@ -78,7 +92,10 @@ class BiomeDistributor:
         #
         # moisture = max(0.0, min(1.0, moisture))
 
-        return (moisture * 2.0) - 1.0
+        return self.denormalize(moisture)
+
+    def get_river_intensity(self):
+        pass
 
     def define_biome(self, temperature, moisture):
         closest = self.biomes[0]

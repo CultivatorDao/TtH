@@ -118,20 +118,28 @@ class MapGenerator:
                         biome.get_data(distributor.extreme_biome[3])
                     chunk[x_cord, y_cord] = MapTile(biome)
                     continue
-                if altitude > distributor.mountain_threshold:
+                if distributor.mountain_threshold < altitude < distributor.icy_peak_threshold:
                     biome.get_data(distributor.extreme_biome[4])
+                    biome.moisture = altitude
+                    chunk[x_cord, y_cord] = MapTile(biome)
+                    continue
+                if distributor.icy_peak_threshold < altitude:
+                    biome.get_data(distributor.extreme_biome[5])
+                    biome.moisture = altitude
                     chunk[x_cord, y_cord] = MapTile(biome)
                     continue
 
                 temperature = distributor.remap(temperature, -1, 1, -50, 50)
-                temperature = max(-50, min(50, temperature))
+                # temperature = max(-50, min(50, temperature))
+                temperature = distributor.cap_value(-50, 50, temperature)
 
                 moisture = distributor.remap(moisture, -1, 1, 0, 100)
-                moisture = max(0, min(100, moisture))
+                # moisture = max(0, min(100, moisture))
+                moisture = distributor.cap_value(0, 100, moisture)
 
                 biome = distributor.define_biome(temperature, moisture)
                 biome.temperature = temperature
-                biome.moisture = moisture
+                biome.moisture = altitude
                 chunk[x_cord, y_cord] = MapTile(biome)
 
         return chunk
