@@ -10,6 +10,18 @@ class Command:
     def __str__(self):
         return f"[{self.key}]{self.name}  "
 
+    @staticmethod
+    def from_array(data):
+        command = Command('')
+        command.key = data[0].capitalize()
+        command.name = data[1]
+        command.__command = data[2]
+        if len(data) > 3:
+            command.is_hidden = data[-1]
+
+        return command
+
     def execute(self):
-        if callable(self.__command):
+        if self.__command:
             return self.__command()
+        return None

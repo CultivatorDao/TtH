@@ -1,3 +1,6 @@
+import attrs, typing
+
+
 from state.command import Command
 
 
@@ -23,7 +26,7 @@ class State:
         self.engine = engine
         self.name = ""
         self._default_instructions = [
-            ["~", "Menu", self.engine.open_menu],
+            # ["`", "Menu", self.__open_menu],
         ]
         self.commands = []
         # TODO: Make alias for print. So when you want to change display method, do it through this alias.
@@ -45,15 +48,9 @@ class State:
         else:
             self._default_instructions.extend(instructions)
 
-    def create_command(self, quarry):
-        if len(quarry) == 3:
-            self.commands.append(Command(quarry[0].capitalize(), quarry[1], quarry[2], self))
-        else:
-            self.commands.append(Command(quarry[0].capitalize(), quarry[1], quarry[2], self, quarry[3]))
-
     def create_commands(self, instructions: list):
         for instruction in instructions + self._default_instructions:
-            self.create_command(instruction)
+            self.commands.append(Command.from_array(instruction))
 
     def handle_dialogue(self, *args, **kwargs):
         pass
@@ -66,3 +63,23 @@ class State:
 
     def perform(self, *args, **kwargs):
         pass
+
+
+@attrs.define()
+class Push:
+
+    state: State
+
+
+@attrs.define()
+class Pop:
+    """"""
+
+
+@attrs.define()
+class Reset:
+
+    state: State
+
+
+StateResult: typing.TypeAlias = "Pop | Push | Reset | None"
