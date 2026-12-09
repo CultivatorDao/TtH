@@ -1,4 +1,4 @@
-from .base_state import State
+from .base_state import State, Pop
 
 
 class MenuState(State):
@@ -12,19 +12,13 @@ class MenuState(State):
                 ["1", "Save", self.engine.save],
                 ["2", "Load", self.engine.load],
                 ["e", "Close", self.close_menu],
-                ["~", "Exit", self.engine.exit]
+                ["q", "Exit", self.engine.exit]
             ]
         )
 
-    def close_menu(self):
-        self.engine.change_state(self.previous)
-
-    def display_commands(self, *args, **kwargs):
-        print(*self.commands)
+    @staticmethod
+    def close_menu():
+        return Pop()
 
     def display(self, *args, **kwargs):
-        self.display_commands()
-
-    def perform(self, action):
-        action.execute()
-
+        pass
