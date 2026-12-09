@@ -20,13 +20,5 @@ class MenuState(State):
     def close_menu():
         return Pop()
 
-    def display_commands(self, *args, **kwargs):
-        print(*self.commands)
-
     def display(self, *args, **kwargs):
-        # self.display_commands()
         pass
-
-    def perform(self, action):
-        return action.execute()
-

@@ -15,7 +15,6 @@ class AdventureState(State):
                 ["a", "Left", self.travel_left],
                 ["s", "Down", self.travel_down],
                 ["d", "Right", self.travel_right],
-                ["e", "menu", self.test]
                 # ["k", "Look Around", self.engine.world.map.check_collisions, True],
             ]
         )
@@ -35,14 +34,8 @@ class AdventureState(State):
     def travel_left(self):
         self.world.move(-1, 0)
 
-    def display_actions(self, console):
-        print(*self.commands)
-
     def display_sight(self, console):
         self.world.character_sight(console)
 
     def display(self, console, *args, **kwargs):
         self.display_sight(console=console)
-
-    def perform(self, action):
-        return action.execute()

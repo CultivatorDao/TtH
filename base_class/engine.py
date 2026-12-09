@@ -3,7 +3,6 @@ import tcod.context
 from base_class.input_handler import InputHandler
 from base_class.save_manager import SaveManager
 from base_class.state_manager import StateManager
-from state.adventure_state import AdventureState
 
 from world.world import World
 from entities.mobs import Character
@@ -25,7 +24,7 @@ class Engine:
         self.character = Character()
         self.world = World(engine=self)
 
-        self.state_manager = StateManager()
+        self.state_manager = StateManager(engine=self)
         self.save_manager = None
         self.input_handler = None
 
@@ -58,7 +57,6 @@ class Engine:
                 width=self.WIDTH, height=self.HEIGHT, sdl_window_flags=self.FLAGS
         ) as context:
             console = context.new_console(order="F")  # Console size based on window resolution and tile size.
-            self.state_manager.set_initial_state(AdventureState(self))
             while self.is_on:
                 self.state_manager.display_state(console)
                 context.present(console, integer_scaling=True)
