@@ -21,10 +21,10 @@ class InputHandler:
             elif isinstance(event, tcod.event.WindowResized) and event.type == "WindowSizeChanged":
                 pass  # The next call to context.new_console may return a different size.
             elif isinstance(event, tcod.event.KeyDown):
-                sym = chr(event.sym.value)
+                sym = event.sym.name
                 for action in self.commands:
-                    if action.key == sym.upper():
+                    if action.key == sym:
                         return action
                 return Command(key=sym.lower())
 
-        return Command(key='')
+        return Command()

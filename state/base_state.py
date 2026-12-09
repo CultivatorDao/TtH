@@ -1,22 +1,32 @@
 import attrs, typing
 
-
 from state.command import Command
 
 
 class State:
     """
     To create default command list use:
+
+    .. code-block:: python
+
         self_default_instructions = X
+
     To create command list use:
+
+    .. code-block:: python
+
         self.create_commands(X)
+
     Where X: list<list>:
+
+    .. code-block:: python
+
         [
             [
-            key: string,
-            name: string,
-            command: function,
-            hide_button: bool
+                key: string,
+                name: string,
+                command: function,
+                hide_button: bool
             ],
             ...
         ]
@@ -26,15 +36,12 @@ class State:
         self.engine = engine
         self.name = ""
         self._default_instructions = [
-            # ["`", "Menu", self.__open_menu],
+            ["ESCAPE", "Menu", self.__open_menu],
         ]
         self.commands = []
-        # TODO: Make alias for print. So when you want to change display method, do it through this alias.
-        # self.blit = print
 
-    @staticmethod
-    def create_empty_command(key):
-        return Command(key=key)
+    def __open_menu(self):
+        return self.engine.state_manager.change_state("Menu")
 
     def set_default(self, instructions: list, blank=False):
         """
@@ -52,17 +59,18 @@ class State:
         for instruction in instructions + self._default_instructions:
             self.commands.append(Command.from_array(instruction))
 
-    def handle_dialogue(self, *args, **kwargs):
-        pass
-
-    def display_commands(self, *args, **kwargs):
-        pass
+    def display_commands(self, x, y, text_color, alignment, console):
+        x_offset = 0
+        y_offset = 0
+        for command in self.commands:
+            console.print(x=x+x_offset, y=y+y_offset, string=command.string, fg=text_color)
+            x_offset += command.length
 
     def display(self, *args, **kwargs):
         pass
 
-    def perform(self, *args, **kwargs):
-        pass
+    def perform(self, action, *args, **kwargs):
+        return action.execute()
 
 
 @attrs.define()

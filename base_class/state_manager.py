@@ -1,17 +1,38 @@
+import typing
+
 from state.base_state import Push, Pop, Reset, StateResult
+from state.adventure_state import AdventureState
+from state.menu_state import MenuState
+
 
 
 class StateManager:
 
-    def __init__(self):
+    def __init__(self, engine):
+        self.engine = engine
         self.states_stack = []
+        self.__set_initial_state("Adventure")
 
     @property
     def current_state(self):
         return self.states_stack[-1]
 
-    def set_initial_state(self, state):
-        self.states_stack.append(state)
+    def __set_initial_state(self, state_name: typing.Literal["Adventure", "Battle", "Menu", "Main Menu"]):
+        self.change_state(state_name)
+
+    def change_state(self, state_name: typing.Literal["Adventure", "Battle", "Menu", "Main Menu"]):
+        """Only for main states such as:
+                Adventure, Battle, Menu, Main Menu
+        """
+        match state_name:
+            case "Adventure":
+                self.apply_state(Push(AdventureState(engine=self.engine)))
+            case "Battle":
+                pass
+            case "Menu":
+                self.apply_state(Push(MenuState(engine=self.engine)))
+            case "Main Menu":
+                pass
 
     def display_state(self, console):
         self.current_state.display(console)
