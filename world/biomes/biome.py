@@ -1,11 +1,21 @@
 class Biome:
 
-    def __init__(self):
-        self.name = "Name"
-        self.altitude = 0
-        self.temperature = 0
-        self.passability = 0
-        self.bg_color = (0, 0, 0)
+    __slots__ = ("id", "name", "altitude", "temperature", "passability", "bg_color")
+
+    def __init__(self, biome_id, name, altitude, temperature, passability, bg_color):
+        self.id = biome_id
+        self.name = name
+        self.altitude = altitude
+        self.temperature = temperature
+        self.passability = passability
+        self.bg_color = bg_color
+
+
+BIOMES = {
+    "empty": Biome(0, "Empty", altitude=0, temperature=0, passability=1, bg_color=(0, 0, 0)),
+    "ocean": Biome(0, "Ocean", altitude=0, temperature=0, passability=1, bg_color=(0, 0, 255)),
+    "land": Biome(0, "Land", altitude=0, temperature=0, passability=1, bg_color=(0, 255, 0)),
+}
 
 
 class Range:
@@ -19,33 +29,3 @@ class Range:
 
     def in_range(self, number):
         return self.min <= number < self.max
-
-
-class Ocean(Biome):
-
-    def __init__(self):
-        super().__init__()
-        self.name = "Ocean"
-        self.temperature = 0
-        self.passability = 1
-        self.bg_color = (0, 0, 255)
-
-
-class Land(Biome):
-
-    def __init__(self):
-        super().__init__()
-        self.name = "Land"
-        self.temperature = 0
-        self.passability = 0
-        self.bg_color = (0, 255, 0)
-
-
-class EmptyBiome(Biome):
-
-    def __init__(self):
-        super().__init__()
-        self.name = "Empty"
-        self.temperature = 0
-        self.passability = 0
-        self.bg_color = (0, 0, 0)
