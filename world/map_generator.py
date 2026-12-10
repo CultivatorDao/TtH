@@ -5,7 +5,7 @@ from noise_generator.cpp_functions import noise, apply_distance_function
 
 from world.map_tile import MapTile
 
-from world.biomes.biome import Range, Ocean, Land
+from world.biomes.biome import Range, BIOMES
 
 
 class MapGenerator:
@@ -25,9 +25,10 @@ class MapGenerator:
 
     def define_biome(self, noise_value):
         if self.OCEAN.in_range(noise_value):
-            return Ocean()
+            return BIOMES["ocean"]
         elif self.PLAINS.in_range(noise_value):
-            return Land()
+            return BIOMES["land"]
+        return None
 
     def find_start_location(self):
         for y in range(self.height * self.magnification):
