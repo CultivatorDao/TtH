@@ -25,8 +25,8 @@ dll.noise.restype = ctypes.c_double
 dll.noise.argtypes = [ctypes.c_double, ctypes.c_double, ctypes.c_int, ctypes.c_int]
 
 
-def noise(x: float, y: float, seed: int = 0, octaves: int = 1) -> float:
-    return dll.noise(x, y, seed, octaves)
+def noise(x: float, y: float, seed: int = 0, octaves: int = 1, noise_type: int = 1) -> float:
+    return dll.noise(x, y, seed, octaves, noise_type)
 
 
 dll.distance_function.restype = ctypes.c_double
