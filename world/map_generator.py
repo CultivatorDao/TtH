@@ -8,6 +8,14 @@ from world.map_tile import MapTile
 from world.biomes.biome import Range, BIOMES
 
 
+class NoiseFunction:
+
+    VALUE = 0
+    SIMPLEX2 = 1
+    SIMPLEX2S = 2
+    PERLIN = 3
+
+
 class MapGenerator:
     OCEAN = Range(-1, 0.1)
     BEACH = Range(0.1, 0.15)
@@ -88,7 +96,7 @@ class MapGenerator:
             for x in range(chunk_x * self.chunk_width, (chunk_x + 1) * self.chunk_width):
                 noise_value = noise(x / self.tile_size,
                                     y / self.tile_size,
-                                    self.seed)
+                                    self.seed, noise_type=NoiseFunction.PERLIN)
                 noise_value = apply_distance_function(
                     noise_value,
                     float(x), float(y), self.width, self.height,
