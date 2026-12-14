@@ -5,7 +5,7 @@ from math import ceil
 
 import numpy as np
 
-from world.biomes.biome import EmptyBiome
+from world.biomes.biome import BIOMES
 from world.map_tile import MapTile
 
 
@@ -88,8 +88,9 @@ class Map:
 
             for index in range(len(new_chunks)):
                 chunk_cords = new_chunks[index]
-                if db.get(f"chunk{chunk_cords[0]}_{chunk_cords[1]}") is None:
-                    db[f"chunk{chunk_cords[0]}_{chunk_cords[1]}"] = self.world.map_generator.generate_by_chunk(chunk_cords[0], chunk_cords[1])
+                chunk_key = f"chunk{chunk_cords[0]}_{chunk_cords[1]}"
+                if chunk_key not in db:
+                    db[chunk_key] = self.world.map_generator.generate_by_chunk(chunk_cords[0], chunk_cords[1])
 
     def character_sight(self, console=None):
         for y in range(-(self.engine.VIEWPORT_HEIGHT // 2), self.engine.VIEWPORT_HEIGHT // 2 + 1):
@@ -98,7 +99,7 @@ class Map:
                 tile_y = y + self.character.position.y
                 map_size = self.world_map.shape
                 if tile_x >= map_size[0] or tile_y >= map_size[1]:
-                    tile = MapTile(EmptyBiome())
+                    tile = MapTile(BIOMES["empty"])
                 else:
                     tile = self.world_map[tile_x][tile_y]
 
@@ -158,6 +159,9 @@ class Map:
         x_shift = x_shift if abs(x_shift) in (0, 1) else -(x_shift // abs(x_shift))
         y_shift = y_shift if abs(y_shift) in (0, 1) else -(y_shift // abs(y_shift))
 
+        if not x_shift and not y_shift:
+            return world_copy
+
         horizontal_area = []
         vertical_area = []
 
@@ -174,10 +178,12 @@ class Map:
 
         if y_shift == 1:
             world_copy = world_copy[:, 50:].copy()
-            vertical_area.pop()
+            if x_shift:
+                vertical_area.pop()
         elif y_shift == -1:
             world_copy = world_copy[:, :-50].copy()
-            vertical_area.pop(0)
+            if x_shift:
+                vertical_area.pop(0)
 
         if x_shift:
             vertical_area = np.concatenate(vertical_area, axis=1)
