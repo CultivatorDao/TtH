@@ -1,20 +1,20 @@
-from gui.general.gui_object import GuiObject
+from gui.layouts.layout import Layout
 
 
-class Row(GuiObject):
+class Row(Layout):
 
     @property
     def width(self):
-        return sum([obj.width for obj in self.content]) + len(self.content) + 1
+        return sum([obj.width for obj in self.children]) + len(self.children) + 1
 
     @property
     def height(self):
-        return max([obj.height for obj in self.content]) + 2
+        return max([obj.height for obj in self.children]) + 2
 
     def align_content(self):
         next_x = self.x + 1
         next_y = self.y + 1
-        for obj in self.content:
+        for obj in self.children:
             obj.x = next_x
             obj.y = next_y
             if hasattr(obj, "align_content"):

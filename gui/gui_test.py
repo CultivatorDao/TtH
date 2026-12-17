@@ -5,8 +5,12 @@ import tcod.tileset
 
 from gui.layouts.row import Row
 from gui.layouts.column import Column
+from gui.layouts.box import Box
+from gui.layouts.box_container import BoxContainer
+from gui.layouts.grid_layout import GridLayout
+from gui.components.visuals.label import Label
 
-WIDTH, HEIGHT = 140, 60
+WIDTH, HEIGHT = 120, 60
 
 
 class Container:
@@ -124,43 +128,43 @@ class Container:
 #             obj.draw(console)
 
 
-class Label:
-
-    def __init__(self, title):
-        self.x = 0
-        self.y = 0
-
-        self.title = title
-
-    @property
-    def width(self) -> int:
-        return len(self.title)
-
-    @property
-    def height(self):
-        return 1
-
-    def draw(self, console):
-        console.print(x=self.x, y=self.y, string=self.title)
+# class Label:
+#
+#     def __init__(self, title):
+#         self.x = 0
+#         self.y = 0
+#
+#         self.title = title
+#
+#     @property
+#     def width(self) -> int:
+#         return len(self.title)
+#
+#     @property
+#     def height(self):
+#         return 1
+#
+#     def draw(self, console):
+#         console.print(x=self.x, y=self.y, string=self.title)
 
 
 a = Label(title="Hell")
-c = Row(x=0, y=0, content=[
+c = Row(x=0, y=0, children=[
     Label("sas"),
     Label("ssas"),
-    Column(content=[
+    Column(children=[
         Label("Jaja"),
         Label("Jaja"),
         Label("Jaja"),
     ]),
 ])
-r = Column(x=0, y=0, content=[
+r = Column(x=0, y=0, children=[
     Label("Hi"),
     Label("Hui"),
     Label("Haha"),
     Label("Goida"),
     c,
-    Row(x=0, y=0, content=[
+    Row(x=0, y=0, children=[
         Label("Goi")
     ])
 ])
@@ -172,20 +176,54 @@ cont = Container(
 )
 
 
+b = Box(50, 10)
+row_of_boxes = Row(
+    children=[
+        Box(20, 10),
+        Box(20, 10),
+        Box(20, 10),
+        Box(20, 10),
+    ]
+)
+
 def main():
     tileset = tcod.tileset.load_tilesheet(
         "dejavu10x10_gs_tc.png", 32, 8, tcod.tileset.CHARMAP_TCOD
     )
 
-    console = tcod.console.Console(WIDTH, HEIGHT, order="F")
+    # console = tcod.console.Console(WIDTH, HEIGHT, order="F")
 
     with tcod.context.new(
-            columns=console.width, rows=console.height, tileset=tileset
+            columns=WIDTH, rows=HEIGHT, tileset=tileset
     ) as context:
-
+        console = context.new_console(order="F")
         while True:
             console.clear()
-            cont.draw(console)
+            # Box(console.width, console.height).draw(console)
+            GridLayout(console.width, console.height, pattern=[
+                [0, 0, 0, 1],
+                [0, 0, 0, 1],
+                [2, 2, 3, 4]
+            ],
+               children=[
+                   BoxContainer(10, 10, "Map", children=[Label("asda")]),
+                   BoxContainer(10, 10, "Character", children=[
+                       Row(children=[
+                           Label("sas"),
+                           Label("ajskdal")
+                       ])
+                   ]),
+                   BoxContainer(10, 10, "Actions"),
+                   BoxContainer(10, 10, "Inventory"),
+                   BoxContainer(10, 10, "Log"),
+               ]
+           ).draw(console)
+            Row(children=[
+                Label("asda"),
+                Label("sadasdf")
+            ])
+            # Box(10, 10, y=55).draw(console)
+            # row_of_boxes.draw(console)
             # c.draw(console)
             context.present(console)
 

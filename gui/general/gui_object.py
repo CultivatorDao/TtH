@@ -1,29 +1,25 @@
 from __future__ import annotations
+import abc
 
 import tcod
 
+class GuiObject(abc.ABC):
 
-class GuiObject:
-
-    def __init__(self, content: list[GuiObject], x: int = 0, y: int = 0):
-        self.content = content
+    def __init__(self, x: int = 0, y: int = 0):
         self.x = x
         self.y = y
 
-        self.align_content()
+    @property
+    @abc.abstractmethod
+    def width(self) -> int:
+        ...
 
     @property
-    def width(self):
-        return sum([obj.width for obj in self.content]) + 2
+    @abc.abstractmethod
+    def height(self) -> int:
+        ...
 
-    @property
-    def height(self):
-        return sum([obj.height for obj in self.content]) + 2
+    @abc.abstractmethod
+    def draw(self, console: tcod.console.Console) -> None:
+        ...
 
-    def align_content(self):
-        pass
-
-    def draw(self, console: tcod.console.Console):
-        console.draw_frame(x=self.x, y=self.y, width=self.width, height=self.height)
-        for obj in self.content:
-            obj.draw(console)
